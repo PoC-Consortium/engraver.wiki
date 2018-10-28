@@ -110,7 +110,7 @@ Available flags are:
 
 -l, --prio: if used, Engraver will run as a low priority process (useful if e.g. the miner runs while plotting).
 
--q, --quiet: runs Engraver in non-verbose mode (without messages).
+-q, --quiet: runs Engraver in non-verbose mode (only error messages are displayed).
 
 -h, --help: displays help information.
 
