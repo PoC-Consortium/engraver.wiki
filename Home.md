@@ -15,7 +15,7 @@ Distinctive features of the Engraver are:
 * direct and async i/o
 * SIMD support: SSE2, AVX, AVX2, AVX512F
 
-This document accommodates Engraver version 2.0.0, which is released under the MIT License.
+This document accommodates Engraver version 2.0.2, which is released under the MIT License.
 
 ### 2. Requirements
 Engraver can run and has been tested on 32 and 64-bit operating systems: Windows, Linux, Unix and MacOS.
@@ -26,9 +26,9 @@ In order to create plot files for mining Burst, users have to have an active Bur
 ### 4. Installation
 Engraver is available for download at the dedicated Engraver page of the [PoC-Consortium GitHub repository](https://github.com/PoC-Consortium/engraver/releases). The page currently offers 3 compiled versions of the application:
 
-* engraver-2.0.0-x86_64-pc-windows-msvc.zip - for Windows systems
-* engraver-2.0.0-x86_64-unknown-linux-gnu.zip - for Linux systems
-* engraver-2.0.0-x86_64-apple-darwin.zip - for MacOS systems
+* engraver-2.0.2-x86_64-pc-windows-msvc.zip - for Windows systems
+* engraver-2.0.2-x86_64-unknown-linux-gnu.zip - for Linux systems
+* engraver-2.0.2-x86_64-apple-darwin.zip - for MacOS systems
 
 The application source code is also available for download and can be used after it has been compiled, which is described in chapter 7 of this user guide.
 
@@ -37,12 +37,12 @@ After the downloaded archive has been unpacked or the application locally compil
 On Windows systems, the command prompt is run by clicking the Windows button in the task bar, typing "cmd" and clicking the "Command Prompt". When plotting ***NTFS*** drives, it is recommended to start the command prompt as administrator by right-clicking and selecting "Run as administrator" instead of just clicking the icon. 
 Administrative privileges are required to quickly allocate disk space on NTFS drives. Without administrator privileges, the disk space for the plot file will be initialized with zeros, a process that might take several hours.
 
-![](https://i.imgur.com/52YUfnU.png)
+![](https://i.imgur.com/7q8MQ6i.png)
 
 To run Engraver, once the command prompt is running, users should navigate to the folder where the executable file is located (e.g. type "cd c:\engraver", if engraver is located in c:\engraver), type "engraver" and hit "Enter".
 The user will be shown application information and basic help, flags and options:
 
-![](https://i.imgur.com/BcaeSEW.png)
+![](https://i.imgur.com/dPhcC8I.png)
 
 
 ### 5. Plotting options and flags
@@ -145,6 +145,8 @@ Plotting without the 'quiet' flag.
 
 ![](https://i.imgur.com/j7Cv3Mg.png)
 The part of the screenshot marked with red shows the screen output of Engraver when the 'quiet' flag is used. The part of the screenshot marked with green shows the screen output when the 'quiet' flag is not used.
+
+You can abort plotting (CTRL-C) and resume it at a later time. Engraver stores the progress. If you want to resume a partially plotted file, run engraver with same id, start nonce and number of nonces parameters again. If the flag -d has been used to create the incomplete file, it also has to be used when resuming. 
 
 ### 7. Compiling
 
