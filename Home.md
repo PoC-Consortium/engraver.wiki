@@ -32,9 +32,10 @@ Engraver is available for download at the dedicated Engraver page of the [PoC-Co
 
 The application source code is also available for download and can be used after it has been compiled, which is described in chapter 7 of this user guide.
 
-Engraver is a command-line executable and comes with no graphical user interface.
-After the downloaded archive has been unpacked or the application locally compiled, users should run the command prompt.
-On Windows systems, the command prompt is run by clicking the Windows button in the task bar, typing "cmd" and clicking the "Command Prompt". When plotting ***NTFS*** drives, it is recommended to start the command prompt as administrator by right-clicking and selecting "Run as administrator" instead of just clicking the icon. 
+Engraver is a command-line executable and is available with graphical user interface on Windows systems.
+
+### 5. Command line interface instructions
+After the downloaded archive has been unpacked or the application locally compiled, users should run the command prompt. On Windows systems, the command prompt is run by clicking the Windows button in the task bar, typing "cmd" and clicking the "Command Prompt". When plotting ***NTFS*** drives, it is recommended to start the command prompt as administrator by right-clicking and selecting "Run as administrator" instead of just clicking the icon. 
 Administrative privileges are required to quickly allocate disk space on NTFS drives. Without administrator privileges, the disk space for the plot file will be initialized with zeros, a process that might take several hours.
 
 ![](https://i.imgur.com/7q8MQ6i.png)
@@ -44,8 +45,7 @@ The user will be shown application information and basic help, flags and options
 
 ![](https://i.imgur.com/dPhcC8I.png)
 
-
-### 5. Plotting options and flags
+### 6. Plotting options and flags
 
 The usage of Engraver doesn't require a separate configuration step - all options and flags are provided as a single-line command. Options and flags start with "--" if the long version is used and with "-" if the shortcut is used. 
 
@@ -116,7 +116,7 @@ Available flags are:
 
 -V, --version: displays version information.
 
-### 6. Plotting
+### 7. Plotting
 
 To start plotting, users will type "engraver" with desired flags and options in the following format:
 
@@ -148,7 +148,7 @@ The part of the screenshot marked with red shows the screen output of Engraver w
 
 You can abort plotting (CTRL-C) and resume it at a later time. Engraver stores the progress. If you want to resume a partially plotted file, run engraver with same id, start nonce and number of nonces parameters again. If the flag -d has been used to create the incomplete file, it also has to be used when resuming. 
 
-### 7. Compiling
+### 8. Compiling
 
 Users who prefer to compile the application from its source code, can do so by downloading the source code from the PoCC Engraver release page. In order to compile the code, the latest stable version of Rust is required.To download and install Rust, visit the [Rust Programming Language page](https://www.rust-lang.org/en-US/) and follow instructions provided on it. After setting up the environment, proceed by executing the following commands in Rust:
 
@@ -167,3 +167,62 @@ Users who prefer to compile the application from its source code, can do so by d
 
 Binaries are in target/debug or target/release depending on optimization.
 
+### 9. Instructions for graphical user interface (Windows only)
+
+Once the appropriate version of the Engraver is downloaded and the archive unpacked, the destination folder will contain two files: the Engraver executable and the Engraver graphical user interface (EngraverGui). The graphical user interface is started by double-clicking the EngraverGui executable.
+
+![](https://i.imgur.com/Q2U8LQf.png)
+
+### Basic settings
+
+Basic settings include the minimum of setting and information that has to be provided in order to start plotting.
+
+* Numeric ID: the numeric account ID that will be used for creating the plot file,
+* Output Folder: the folder on the system where the resulting file will be stored. Use the "Browse" button to navigate to the desired location,
+* Drive Info: refers to the information of the destination drive. The drive information is populated after the user has selected the output folder,
+
+![](https://i.imgur.com/IhC9bag.png)
+
+The drive info includes the free space on the destination drive, maximum number of nonces that can be stored onto the available space and the logical sector size.
+
+* Start Nonce: defines the start nonce number to plot. In case there are already plot files stored on the destination drive, it is recommended to use the "auto from last file" button, which will determine the correct nonce number to start plotting with in a way that will prevent overlapping of plot files
+* Size to plot:
+a) Maximum: if this option is selected, the plot file will be created to fill up the entire available space on the destination drive
+b) Value: if the users selects this option, they can input the desired plot file size in nonces, MiB, TiB or GiB. 
+Depending on the unit chosen, the Engraver will display the corresponding value in nonces or units of storage size.
+
+![](https://i.imgur.com/J51kx3h.png)
+
+![](https://i.imgur.com/H0AgUTg.png)
+
+Note that Engraver performs rounding of plot file size depending on the size of the logical sector. This is done in order to enable the fast direct i/o feature.
+
+![](https://i.imgur.com/07mgEik.png)
+
+### Advanced settings
+
+The advanced settings tab includes the following options:
+
+![](https://i.imgur.com/pOtgJMb.png)
+
+* CPU: in order to enable CPU settings, check the "Thread limit" checkbox, which will allow the setting of the desired number of CPU threads to be used for plotting. If the setting is left unchecked, the maximum available threads will be used.
+
+* Low priority: if checked, the plotting process will be executed with low priority.
+
+* RAM: this setting allows to configure the maximum of system RAM memory that will be used for plotting. To limit the RAM used for plotting, check the "Memory limit" to enable the entry of the desired amount of RAM memory to be used for plotting.
+
+* I/O: 
+a) Direct I/O usage bypasses the OS caching layer. The default setting is checked. If this option is unchecked, the plotting process will be considerably slower.
+
+b) Async I/O if checked disables asynchronous writing (single buffer mode). In asynchronous write mode, which is the default setting, the buffer is halved - half of it is used for writing, the other half for generating Shabal256 hashes at the same time. In single buffer mode, the full buffer is used for hashing, and then flushed to disk, without parallelization.
+
+
+After all desired parameters have been set, the "Start Plotting" button with initiate the plot file creation. 
+
+![](https://i.imgur.com/T2sAXlS.png)
+
+The plotting can be stopped, by clicking the "Stop Plotting" button. After the confirmation, the plotting will stop.
+
+### Resume plotting
+
+Engraver supports plotting resumption. To resume the plotting of a file, users will go to the "File" menu and select the "Resume file" option, navigate to the incomplete plot file, select it and resume plotting by clicking the "Start Plotting" button.
