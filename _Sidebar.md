@@ -1,13 +1,17 @@
-[1. Introduction](Engraver-2.0.0-User-Guide#1-introduction)
+[1. Introduction](home#1-introduction)
 
-[2. Requirements](Engraver-2.0.0-User-Guide#2-requirements-1)
+[2. Requirements](home#2-requirements-1)
 
-[3. Prerequisites](Engraver-2.0.0-User-Guide#3-prerequisites-1)
+[3. Prerequisites](home#3-prerequisites-1)
 
-[4. Installation](Engraver-2.0.0-User-Guide#4-installation-1)
+[4. Installation](home#4-installation-1)
 
-[5. Plotting options and flags](Engraver-2.0.0-User-Guide#5-plotting-options-and-flags-1)
+[5. Command line interface instructions](home#5-command-line-interface-instructions-1)
 
-[6. Plotting](Engraver-2.0.0-User-Guide#6-plotting-1)
+[6. Plotting options and flags](home#6-plotting-options-and-flags-1)
 
-[7. Compiling](Engraver-2.0.0-User-Guide#7-compiling-1)
+[7. Plotting](home#7-plotting-1)
+
+[8. Compiling](home#8-compiling-1)
+
+[9. Instructions for graphical user interface (Windows only)](home#9-instructions-for-graphical-user-interface-windows-only-1)
