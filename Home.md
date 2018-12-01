@@ -12,10 +12,13 @@ The Engraver is the reference Burstcoin (or Burst) cross-platform plotting softw
 
 Distinctive features of the Engraver are:
 
-* direct and async i/o
+* PoC2 CPU&GPU plotting
 * SIMD support: SSE2, AVX, AVX2, AVX512F
+* Direct & Async I/O
+* Resume plotting
+* Graphical user interface
 
-This document accommodates Engraver version 2.0.2, which is released under the MIT License.
+This document accommodates Engraver version 2.2.0, which is released under the [MIT license](https://opensource.org/licenses/MIT).
 
 ### 2. Requirements
 Engraver can run and has been tested on 32 and 64-bit operating systems: Windows, Linux, Unix and MacOS.
@@ -26,9 +29,9 @@ In order to create plot files for mining Burst, users have to have an active Bur
 ### 4. Installation
 Engraver is available for download at the dedicated Engraver page of the [PoC-Consortium GitHub repository](https://github.com/PoC-Consortium/engraver/releases). The page currently offers 3 compiled versions of the application:
 
-* engraver-2.0.2-x86_64-pc-windows-msvc.zip - for Windows systems
-* engraver-2.0.2-x86_64-unknown-linux-gnu.zip - for Linux systems
-* engraver-2.0.2-x86_64-apple-darwin.zip - for MacOS systems
+* engraver-2.2.0-x86_64-pc-windows-msvc-gui.zip - for Windows systems (command-line interface & graphical user interface)
+* engraver-2.2.0-x86_64-unknown-linux-gnu.zip - for Linux systems (command-line interface)
+* engraver-2.2.0-x86_64-apple-darwin.zip - for MacOS systems (command-line interface)
 
 The application source code is also available for download and can be used after it has been compiled, which is described in chapter 7 of this user guide.
 
@@ -98,6 +101,9 @@ If the option is omitted, Engraver will use all available memory.
 
 -c, --cpu: maximum number of CPU threads to use for plotting (default: all) _(optional)_
 
+-g, --gpu (0:0:0): GPU(s) to be used for plotting (default: none) _(optional)_
+GPU settings are provided in the following format: `-g 0:0:0` where the first parameter represents platform ID, the second the device ID and the third represents the number of cores to use for plotting. In case the third GPU parameter is set to 0, all cores will be used. The Engraver allows for more than one GPUs to be configured for usage. To add the second GPU, provide an another `-g 0:1:0` setting with proprietary parameters.
+Using GPUs for plotting increases the memory requirements. In case the maximum memory to use parameter hasn't been set, Engraver will use all available RAM for plotting. In case the available RAM memory is insufficient, the Engraver will display a notice.
 **Flags**
 
 None of the flags are mandatory for creating plot files with the Engraver.
@@ -111,6 +117,12 @@ Available flags are:
 -l, --prio: if used, Engraver will run as a low priority process (useful if e.g. the miner runs while plotting).
 
 -q, --quiet: runs Engraver in non-verbose mode (only error messages are displayed).
+
+-b, --bench: runs Engraver in xPU benchmark mode. No plot files are created in benchmark mode, it is used to test the performance of the configuration.
+
+-o, --opencl: displays available OpenCL platforms and devices.
+
+-z, --zcb: enables [zero copy](https://en.wikipedia.org/wiki/Zero-copy) buffers for shared memory (integrated) GPUs
 
 -h, --help: displays help information.
 
@@ -205,7 +217,7 @@ The advanced settings tab includes the following options:
 
 ![](https://i.imgur.com/pOtgJMb.png)
 
-* CPU: in order to enable CPU settings, check the "Thread limit" checkbox, which will allow the setting of the desired number of CPU threads to be used for plotting. If the setting is left unchecked, the maximum available threads will be used.
+* XPU: chose your devices for hashing and optionally set a "Thread limit", which will allow the setting of the desired number of threads to be used for plotting. If the setting is left at 0, the maximum available threads will be used.
 
 * Low priority: if checked, the plotting process will be executed with low priority.
 
