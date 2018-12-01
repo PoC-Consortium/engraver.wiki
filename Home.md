@@ -215,7 +215,7 @@ Note that Engraver performs rounding of plot file size depending on the size of 
 
 The advanced settings tab includes the following options:
 
-![](https://i.imgur.com/pOtgJMb.png)
+![](https://i.imgur.com/mZcj1Yi.png)
 
 * XPU: chose your devices for hashing and optionally set a "Thread limit", which will allow the setting of the desired number of threads to be used for plotting. If the setting is left at 0, the maximum available threads will be used.
 
