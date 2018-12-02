@@ -30,8 +30,8 @@ In order to create plot files for mining Burst, users have to have an active Bur
 Engraver is available for download at the dedicated Engraver page of the [PoC-Consortium GitHub repository](https://github.com/PoC-Consortium/engraver/releases). The page currently offers 3 compiled versions of the application:
 
 * engraver-2.2.0-x86_64-pc-windows-msvc-gui.zip - for Windows systems (command-line interface & graphical user interface)
-* engraver-2.2.0-x86_64-unknown-linux-gnu.zip - for Linux systems (command-line interface)
-* engraver-2.2.0-x86_64-apple-darwin.zip - for MacOS systems (command-line interface)
+* engraver-2.2.0-x86_64-unknown-linux-gnu.tar.gz - for Linux systems (command-line interface)
+* engraver-2.2.0-x86_64-apple-darwin.tar.gz - for MacOS systems (command-line interface)
 
 The application source code is also available for download and can be used after it has been compiled, which is described in chapter 7 of this user guide.
 
